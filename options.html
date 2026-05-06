@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Smart Dark Mode Settings</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 24px;
+      background-color: #1e1e1e;
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+    
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    h1 svg {
+      width: 32px;
+      height: 32px;
+    }
+    
+    .subtitle {
+      color: #aaa;
+      margin-bottom: 32px;
+      font-size: 16px;
+    }
+    
+    .section {
+      background: #252525;
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 24px;
+      border: 1px solid #333;
+    }
+    
+    .section-title {
+      font-size: 20px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #3a3a3a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .section-title svg {
+      width: 20px;
+      height: 20px;
+    }
+    
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #333;
+    }
+    
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+    
+    .setting-label {
+      flex: 1;
+    }
+    
+    .setting-title {
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    
+    .setting-description {
+      color: #aaa;
+      font-size: 14px;
+    }
+    
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+    }
+    
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #444;
+      transition: .4s;
+      border-radius: 34px;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    
+    input:checked + .slider {
+      background-color: #1a73e8;
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+    
+    .exclusion-list {
+      list-style: none;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 8px;
+    }
+    
+    .exclusion-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: #2a2a2a;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      border: 1px solid #3a3a3a;
+    }
+    
+    .remove-btn {
+      background: #444;
+      border: none;
+      color: #f28b82;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+    
+    .remove-btn:hover {
+      background: #555;
+      transform: scale(1.1);
+    }
+    
+    .add-exclusion {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    
+    #new-exclusion {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid #444;
+      background: #2a2a2a;
+      color: white;
+      font-size: 15px;
+    }
+    
+    #add-exclusion-btn {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 0 20px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    #add-exclusion-btn:hover {
+      background: #1765cc;
+    }
+    
+    .status-message {
+      padding: 12px;
+      border-radius: 6px;
+      margin-top: 16px;
+      text-align: center;
+      font-weight: 500;
+    }
+    
+    .status-success {
+      background: #3c6e3c;
+      color: #a7d9a7;
+    }
+    
+    .status-error {
+      background: #7a3c3c;
+      color: #f2a0a0;
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 32px;
+      color: #777;
+      font-size: 14px;
+    }
+    
+    .reset-section {
+      background: #2d2525;
+      border-left: 4px solid #f28b82;
+    }
+    
+    #reset-btn {
+      background: #f28b82;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    #reset-btn:hover {
+      background: #e67a7a;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <h1>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+    </svg>
+    Smart Dark Mode Settings
+  </h1>
+  <p class="subtitle">Customize how dark mode is applied across websites</p>
+  
+  <div class="section">
+    <h2 class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"></path>
+      </svg>
+      General Settings
+    </h2>
+    
+    <div class="setting-row">
+      <div class="setting-label">
+        <div class="setting-title">Auto-apply to light sites</div>
+        <div class="setting-description">Automatically enable dark mode on sites detected as light</div>
+      </div>
+      <div class="toggle-container">
+        <label class="toggle-switch">
+          <input type="checkbox" id="auto-apply">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+  
+  <div class="section">
+    <h2 class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"></path>
+      </svg>
+      Excluded Sites
+    </h2>
+    <p style="margin-bottom: 16px; color: #aaa;">Sites with good native dark mode that won't be modified</p>
+    
+    <ul class="exclusion-list" id="exclusion-list">
+      <!-- Populated by JavaScript -->
+    </ul>
+    
+    <div class="add-exclusion">
+      <input type="text" id="new-exclusion" placeholder="Enter domain (e.g., example.com)">
+      <button id="add-exclusion-btn">Add</button>
+    </div>
+    
+    <div id="status-message" class="status-message" style="display: none;"></div>
+  </div>
+  
+  <div class="section reset-section">
+    <h2 class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 3v1m0 16v1M4.93 4.93l.7.7m12.74 12.74l.7.7M4.22 19.78l.7-.7m12.74-12.74l.7-.7M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
+      </svg>
+      Reset Settings
+    </h2>
+    <p style="margin-bottom: 16px; color: #f2a0a0;">Restore default settings and clear all site preferences</p>
+    <button id="reset-btn">Reset All Settings</button>
+  </div>
+  
+  <div class="footer">
+    <p>Smart Dark Mode Extension v1.2.0 • Made with ❤️ for a better web</p>
+    <p style="margin-top: 4px; color: #555;">Feedback? Visit our GitHub repository</p>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

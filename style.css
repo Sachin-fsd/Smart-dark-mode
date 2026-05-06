@@ -1,0 +1,24 @@
+html.dm-active {
+    filter: invert(1) hue-rotate(180deg) !important;
+    background-color: #222 !important;
+}
+
+/* Fix images, videos, and icons so they aren't inverted */
+html.dm-active img,
+html.dm-active video,
+html.dm-active iframe,
+html.dm-active [style*="background-image"] {
+    filter: invert(1) hue-rotate(180deg) !important;
+}
+
+.smart-dark-mode {
+    filter: invert(1) hue-rotate(180deg) !important;
+    background-color: #222 !important;
+}
+
+.smart-dark-mode img,
+.smart-dark-mode video,
+.smart-dark-mode iframe,
+.smart-dark-mode [style*="background-image"] {
+    filter: invert(1) hue-rotate(180deg) !important;
+}
